@@ -152,7 +152,7 @@ export default function BannaEffect() {
           if (tasks.length >= options.maxLayers) return;
           if (IGNORE.has(el.tagName.toUpperCase()) || el.id === "sb-host") return;
           if (el.hasAttribute("data-banna-skip") || el.closest("[data-banna-skip]")) return;
-          if (el.closest("nav") || el.closest(".loader")) return;
+          if (el.closest("nav") || el.closest("header") || el.closest(".loader")) return;
           if (el.hidden) return;
 
           const cs = window.getComputedStyle(el);
@@ -223,8 +223,11 @@ export default function BannaEffect() {
           left: 0;
           color: var(--c);
           will-change: transform, opacity;
-          filter: drop-shadow(0 2px 6px rgba(0,0,0,0.85));
+          filter: drop-shadow(0 2px 5px rgba(0,0,0,0.28));
           pointer-events: none !important;
+        }
+        :host-context(html.dark) .cursor {
+          filter: drop-shadow(0 2px 6px rgba(0,0,0,0.85));
         }
         .cursor svg { display: block; transition: transform .1s; }
         .cursor.press svg { transform: scale(.72); }
@@ -270,7 +273,7 @@ export default function BannaEffect() {
           pointer-events: none !important;
         }
 
-        /* Modern Compact Tour Dock */
+        /* Modern Compact Tour Dock (light default, dark-mode aware) */
         .bar {
           position: fixed;
           bottom: 20px;
@@ -281,19 +284,25 @@ export default function BannaEffect() {
           align-items: center;
           gap: 7px;
           padding: 3px 10px 3px 6px;
-          background: rgba(18, 20, 18, 0.94);
+          background: rgba(255, 255, 255, 0.94);
           backdrop-filter: blur(16px);
           -webkit-backdrop-filter: blur(16px);
-          border: 1px solid rgba(255, 255, 255, 0.12);
+          border: 1px solid rgba(23, 23, 23, 0.12);
           border-radius: 9999px;
-          color: #d4d4d4;
+          color: #171717;
           font: 10.5px/1.3 ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
           white-space: nowrap;
           opacity: 0;
           visibility: hidden;
           transition: opacity .35s ease, visibility .35s ease, transform .35s ease;
-          box-shadow: 0 10px 28px -4px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.05);
+          box-shadow: 0 10px 28px -8px rgba(0, 0, 0, 0.18), 0 1px 3px rgba(0, 0, 0, 0.08);
           user-select: none;
+        }
+        :host-context(html.dark) .bar {
+          background: rgba(23, 23, 23, 0.94);
+          border-color: rgba(255, 255, 255, 0.12);
+          color: #f3f3f3;
+          box-shadow: 0 10px 28px -4px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.05);
         }
         .bar.on {
           opacity: 1;
@@ -317,10 +326,14 @@ export default function BannaEffect() {
           justify-content: center;
           font-size: 8.5px;
           font-weight: 700;
-          border: 1px solid #141714;
+          border: 1px solid #ffffff;
           margin-left: -4px;
-          box-shadow: 0 2px 4px rgba(0,0,0,0.4);
+          box-shadow: 0 1px 3px rgba(0,0,0,0.18);
           transition: transform 0.15s ease;
+        }
+        :host-context(html.dark) .avatar-circle {
+          border-color: #171717;
+          box-shadow: 0 2px 4px rgba(0,0,0,0.4);
         }
         .avatar-circle:first-child {
           margin-left: 0;
@@ -336,8 +349,11 @@ export default function BannaEffect() {
           align-items: center;
           gap: 5px;
           font-size: 10px;
-          color: #a3a3a3;
+          color: #52525b;
           margin-left: 1px;
+        }
+        :host-context(html.dark) .status-indicator {
+          color: #a1a1aa;
         }
         .status-dot {
           width: 5px;
@@ -353,8 +369,8 @@ export default function BannaEffect() {
           animation: none;
         }
         .status-dot.complete {
-          background: #60a5fa;
-          box-shadow: 0 0 6px rgba(96, 165, 250, 0.8);
+          background: #d4d4d8;
+          box-shadow: 0 0 6px rgba(212, 212, 216, 0.7);
           animation: none;
         }
         @keyframes pulseDot {
@@ -365,8 +381,11 @@ export default function BannaEffect() {
         .bar-divider {
           width: 1px;
           height: 11px;
-          background: rgba(255, 255, 255, 0.15);
+          background: rgba(23, 23, 23, 0.14);
           margin: 0 1px;
+        }
+        :host-context(html.dark) .bar-divider {
+          background: rgba(255, 255, 255, 0.15);
         }
 
         /* Action Buttons */
@@ -382,15 +401,22 @@ export default function BannaEffect() {
           display: flex;
           align-items: center;
           justify-content: center;
-          color: #a3a3a3;
+          color: #52525b;
           cursor: pointer !important;
           border-radius: 4px;
           transition: color 0.15s, background 0.15s, transform 0.1s;
         }
         .bar-btn:hover {
+          color: #171717;
+          background: rgba(23, 23, 23, 0.08);
+          transform: scale(1.08);
+        }
+        :host-context(html.dark) .bar-btn {
+          color: #a1a1aa;
+        }
+        :host-context(html.dark) .bar-btn:hover {
           color: #ffffff;
           background: rgba(255, 255, 255, 0.12);
-          transform: scale(1.08);
         }
         .bar-btn:active {
           transform: scale(0.95);
@@ -405,10 +431,13 @@ export default function BannaEffect() {
         .bar-percent {
           font-size: 10px;
           font-weight: 600;
-          color: #e5e5e5;
+          color: #171717;
           min-width: 27px;
           text-align: right;
           letter-spacing: -0.02em;
+        }
+        :host-context(html.dark) .bar-percent {
+          color: #e5e5e5;
         }
 
         @media (max-width: 768px) {
@@ -576,6 +605,8 @@ export default function BannaEffect() {
       let spiralTime = 0;
       let last = 0;
       let lastActivity = 0;
+      let rafId = 0;
+      let fadeTimer = null;
 
       const finish = (task) => {
         if (task.state === "done") return;
@@ -839,7 +870,7 @@ export default function BannaEffect() {
         if (!running && !stopped) {
           running = true;
           last = performance.now();
-          requestAnimationFrame(frame);
+          rafId = requestAnimationFrame(frame);
         }
       };
 
@@ -863,6 +894,9 @@ export default function BannaEffect() {
       const stop = () => {
         if (stopped) return;
         stopped = true;
+        running = false;
+        if (rafId) cancelAnimationFrame(rafId);
+        if (fadeTimer) clearTimeout(fadeTimer);
         tasks.forEach(finish);
         seen.disconnect();
         host.remove();
@@ -900,7 +934,7 @@ export default function BannaEffect() {
         if (!running && !stopped) {
           running = true;
           last = performance.now();
-          requestAnimationFrame(frame);
+          rafId = requestAnimationFrame(frame);
         }
       };
 
@@ -1010,11 +1044,22 @@ export default function BannaEffect() {
       btnPlayPause.addEventListener("click", togglePause);
 
       const onKey = (e) => {
-        if (e.key === "Escape") triggerSpiralExit();
-        if (e.key === " " && document.activeElement.tagName !== "INPUT" && document.activeElement.tagName !== "TEXTAREA") {
-          e.preventDefault();
-          togglePause();
+        if (e.key === "Escape" && (running || isPaused) && !isSpiraling) triggerSpiralExit();
+        if (e.key !== " " || (!running && !isPaused) || isSpiraling) return;
+        const active = document.activeElement;
+        const tag = active ? active.tagName : "";
+        if (
+          tag === "INPUT" ||
+          tag === "TEXTAREA" ||
+          tag === "SELECT" ||
+          tag === "BUTTON" ||
+          tag === "A" ||
+          active?.isContentEditable
+        ) {
+          return;
         }
+        e.preventDefault();
+        togglePause();
       };
       window.addEventListener("keydown", onKey);
 
@@ -1058,7 +1103,7 @@ export default function BannaEffect() {
             });
             layer.classList.remove("on");
             running = false; // Reset running flag so replay can trigger
-            setTimeout(() => {
+            fadeTimer = setTimeout(() => {
               if (bar && !running) {
                 bar.style.opacity = "0";
                 bar.style.pointerEvents = "none";
@@ -1073,7 +1118,7 @@ export default function BannaEffect() {
 
         // PAUSED STATE
         if (isPaused) {
-          requestAnimationFrame(frame);
+          running = false;
           return;
         }
 
@@ -1135,57 +1180,35 @@ export default function BannaEffect() {
         // When all tasks are built, smoothly trigger spiral exit!
         if (built >= tasks.length && !isSpiraling) {
           triggerSpiralExit();
-          requestAnimationFrame(frame);
+          rafId = requestAnimationFrame(frame);
           return;
         }
 
         const idle = now - lastActivity;
         if (idle > 3500 && !isSpiraling) {
           triggerSpiralExit();
-          requestAnimationFrame(frame);
+          rafId = requestAnimationFrame(frame);
           return;
         }
 
-        requestAnimationFrame(frame);
+        rafId = requestAnimationFrame(frame);
       };
 
       wake();
       return stop;
     };
 
-    const isHomePage = pathname === "/";
-    let timer = null;
+    const timer = setTimeout(() => {
+      cleanupRef.current = startBanna();
+    }, 80);
 
-    if (isHomePage) {
-      const handleCarLoader = () => {
-        cleanupRef.current = startBanna();
-      };
-      window.addEventListener("carloader:finished", handleCarLoader, { once: true });
-      timer = setTimeout(() => {
-        cleanupRef.current = startBanna();
-      }, 2100);
-
-      return () => {
-        clearTimeout(timer);
-        window.removeEventListener("carloader:finished", handleCarLoader);
-        if (cleanupRef.current) {
-          cleanupRef.current();
-          cleanupRef.current = null;
-        }
-      };
-    } else {
-      timer = setTimeout(() => {
-        cleanupRef.current = startBanna();
-      }, 80);
-
-      return () => {
-        clearTimeout(timer);
-        if (cleanupRef.current) {
-          cleanupRef.current();
-          cleanupRef.current = null;
-        }
-      };
-    }
+    return () => {
+      clearTimeout(timer);
+      if (cleanupRef.current) {
+        cleanupRef.current();
+        cleanupRef.current = null;
+      }
+    };
   }, [pathname]);
 
   return null;
