@@ -1,83 +1,88 @@
 import React from "react";
 
-const posts = [
+export const blogPosts = [
   {
     title: "Solving a Critical DSA Problem from Rippling",
     category: "Algorithm / DSA",
     date: "Latest Post",
     href: "https://www.linkedin.com/feed/update/urn:li:activity:7455869675588194304/",
-    description: "Deep dive analysis into solving complex algorithmic constraints and optimization techniques.",
+    description:
+      "Deep dive analysis into solving complex algorithmic constraints and optimization techniques.",
   },
   {
-    title: "Analysing Anthropic CVP Report",
-    category: "AI & Engineering",
+    title: "Anthropic CVP Run 2: Opus 4.7 Runtime Trust",
+    category: "AI Security",
     date: "Tech Insight",
     href: "https://www.linkedin.com/feed/update/urn:li:activity:7453669589072384000/",
-    description: "Breakdown of Anthropic's latest Compute, Vision & Performance architectural research report.",
+    description:
+      "Anthropic Cyber Verification Program (CVP) post testing if Opus 4.7 skips a security check under latency pressure.",
   },
   {
     title: "Demystifying CMA-ES & Merkle Trees in Agentic AI",
     category: "Agentic AI / ML",
     date: "Deep Dive",
     href: "https://www.linkedin.com/posts/soumyabrata-mukherjee-088b793a8_github-rightnow-aiopenfang-open-source-share-7437221060489687040-duJb/",
-    description: "Breaking down CMA-ES blackbox optimization and how Merkle trees prevent tampering in agentic systems like OpenFang.",
+    description:
+      "Breaking down CMA-ES blackbox optimization and how Merkle trees prevent tampering in agentic systems like OpenFang.",
   },
 ];
 
-export default function BlogsSection() {
+export default function BlogsSection({ onTileEnter, onTileLeave }) {
   return (
-    <section id="blogs" className="px-6 sm:px-12 md:px-24 pt-20 pb-12 bg-[#0a0a0a] text-white relative">
-      <div className="mx-auto max-w-4xl w-full relative pt-6 pb-10">
-        {/* Structural Dotted Line Above Header */}
-        <div className="grid-line-h top-0" />
-        <div className="grid-intersection top-0 -left-4 -translate-x-1/2 -translate-y-1/2 hidden sm:block" />
-        <div className="grid-intersection top-0 -right-4 translate-x-1/2 -translate-y-1/2 hidden sm:block" />
-
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 py-4">
-          <div>
-            <h2 className="font-instrument-serif text-3xl md:text-5xl font-normal tracking-tight text-white">
-              Blogs & Writings
-            </h2>
-            <p className="font-geist mt-2 text-neutral-400 text-sm sm:text-base max-w-xl">
-              Thoughts on algorithms, AI research reports, and technical experiments.
-            </p>
-          </div>
-        </div>
-
-        {/* Structural Dotted Line Below Header */}
-        <div className="grid-line-h bottom-0" />
-        <div className="grid-intersection bottom-0 -left-4 -translate-x-1/2 translate-y-1/2 hidden sm:block" />
-        <div className="grid-intersection bottom-0 -right-4 translate-x-1/2 translate-y-1/2 hidden sm:block" />
+    <section
+      id="blogs"
+      aria-labelledby="blogs-heading"
+      className="pt-4 pb-16 scroll-mt-32"
+    >
+      <div className="read-panel px-5 py-4 mb-5">
+        <p className="font-mono text-[11px] text-[var(--muted)] mb-1.5">
+          [Writing]
+        </p>
+        <h2
+          id="blogs-heading"
+          className="font-sans text-xl sm:text-2xl font-semibold tracking-[-0.025em] leading-tight text-[var(--ink)]"
+        >
+          <span className="text-[#6d28d9] dark:text-zinc-400">a:</span>write
+        </h2>
+        <p className="mt-1 font-sans text-sm text-[var(--muted)] max-w-[56ch]">
+          Thoughts on algorithms, AI security research, and technical experiments.
+        </p>
       </div>
 
-      {/* Blogs Cards Grid */}
-      <div className="mx-auto max-w-4xl w-full mt-8 grid gap-4 md:grid-cols-3">
-        {posts.map((post) => (
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        {blogPosts.map((post) => (
           <a
             key={post.href}
             href={post.href}
             target="_blank"
-            rel="noreferrer"
-            className="group relative flex flex-col justify-between rounded-xl border border-white/10 bg-neutral-900/50 p-5 transition-all duration-300 hover:border-white/30 hover:bg-neutral-800/60 hover:-translate-y-1 shadow-lg"
+            rel="noopener noreferrer"
+            onMouseEnter={(e) =>
+              onTileEnter?.({ label: "Writing", color: "#52525b" }, e)
+            }
+            onMouseLeave={() => onTileLeave?.()}
+            className="group surface-tile flex flex-col justify-between p-6 rounded-2xl hover:bg-[var(--tile-hover)] hover:scale-[0.985] active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ink)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg)]"
           >
             <div>
-              <div className="flex items-center justify-between gap-2 text-xs font-geist text-neutral-400 mb-3">
-                <span className="px-2 py-0.5 rounded bg-white/10 text-white font-medium">
-                  {post.category}
-                </span>
-                <span>{post.date}</span>
+              <div className="flex items-center justify-between gap-2 mb-4 font-mono text-[11px] text-[var(--muted)]">
+                <span>{post.category}</span>
+                <span className="whitespace-nowrap shrink-0">{post.date}</span>
               </div>
-              <h3 className="font-geist text-base sm:text-lg font-medium leading-snug text-white group-hover:text-[#1d9bf0] transition-colors duration-200">
+
+              <h3 className="font-sans text-[15px] sm:text-base font-semibold leading-snug tracking-[-0.015em] text-[var(--ink)] group-hover:text-[var(--link)] transition-colors duration-200">
                 {post.title}
               </h3>
-              <p className="font-geist mt-2.5 text-xs text-neutral-400 line-clamp-3 leading-relaxed">
+
+              <p className="mt-2.5 font-sans text-sm text-[var(--muted)] leading-relaxed">
                 {post.description}
               </p>
             </div>
 
-            <div className="mt-5 pt-3 border-t border-white/10 flex items-center justify-between text-xs font-geist text-neutral-300 group-hover:text-white">
+            <div className="mt-6 flex items-center justify-between font-mono text-xs text-[var(--muted)] group-hover:text-[var(--ink)] transition-colors">
               <span>Read on LinkedIn</span>
-              <span className="inline-block transition-transform duration-300 group-hover:translate-x-1">
+              <span
+                className="inline-block transition-transform duration-200 group-hover:translate-x-0.5"
+                aria-hidden="true"
+              >
                 →
               </span>
             </div>

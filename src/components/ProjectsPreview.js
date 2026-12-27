@@ -1,107 +1,151 @@
-"use client";
-import React, { useRef } from "react";
-import { gsap } from "gsap";
-import { useGSAP } from "@gsap/react";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import React from "react";
+import Link from "next/link";
+import { SiGithub } from "react-icons/si";
 import { projects } from "./projectData";
 
-gsap.registerPlugin(ScrollTrigger);
+const FEATURED_META = [
+  {
+    title: "Gemini Python API",
+    category: "[Python Framework]",
+    accent: "#6d28d9",
+  },
+  {
+    title: "PatchBridge",
+    category: "[AI Agent · MCP]",
+    accent: "#27272a",
+  },
+  {
+    title: "FLARE-On 13 Writeups",
+    category: "[Reverse Engineering]",
+    accent: "#b91c1c",
+  },
+  {
+    title: "Prompt CI",
+    category: "[LLM CI/CD]",
+    accent: "#0f766e",
+  },
+];
 
-export default function ProjectsPreview() {
-  const containerRef = useRef(null);
+export const featuredProjects = FEATURED_META.map((meta) => {
+  const project = projects.find((item) => item.title === meta.title);
+  return project
+    ? { ...project, category: meta.category, accent: meta.accent }
+    : null;
+}).filter(Boolean);
 
-  useGSAP(() => {
-    // Animate the header
-    gsap.fromTo(".projects-header", 
-      { y: 50, opacity: 0 },
-      {
-        scrollTrigger: {
-          trigger: ".projects-header",
-          start: "top 85%",
-        },
-        y: 0,
-        opacity: 1,
-        duration: 1,
-        ease: "power3.out"
-      }
-    );
+function getStatusBadgeClass(status) {
+  if (status.includes("⭐")) {
+    return "bg-amber-100 text-amber-800 dark:bg-amber-500/15 dark:text-amber-300";
+  }
+  if (status === "Active") {
+    return "bg-emerald-100 text-emerald-800 dark:bg-emerald-500/15 dark:text-emerald-300";
+  }
+  if (status === "Under Development") {
+    return "bg-violet-500/15 text-violet-900 dark:bg-zinc-800 dark:text-zinc-200";
+  }
+  return "bg-neutral-200 text-neutral-700 dark:bg-neutral-700/60 dark:text-neutral-200";
+}
 
-    gsap.fromTo(".project-card",
-      { y: 120, opacity: 0, scale: 0.9 },
-      {
-        scrollTrigger: {
-          trigger: ".projects-grid",
-          start: "top 80%",
-        },
-        y: 0,
-        opacity: 1,
-        scale: 1,
-        stagger: 0.2,
-        duration: 1.2,
-        ease: "back.out(1.2)"
-      }
-    );
-  }, { scope: containerRef });
+export default function ProjectsPreview({ onTileEnter, onTileLeave }) {
+  if (featuredProjects.length === 0) {
+    return null;
+  }
 
   return (
-    <section id="projects" ref={containerRef} className="py-32 px-8 md:px-24 bg-[#0a0a0a] text-white overflow-hidden min-h-screen">
-      <div className="max-w-7xl mx-auto">
-        <h2 className="projects-header text-4xl md:text-6xl font-bold tracking-tighter uppercase border-b border-gray-800 pb-8 mb-16 flex items-center gap-4">
-          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-            <line x1="4" y1="21" x2="4" y2="14"></line>
-            <line x1="4" y1="10" x2="4" y2="3"></line>
-            <line x1="12" y1="21" x2="12" y2="12"></line>
-            <line x1="12" y1="8" x2="12" y2="3"></line>
-            <line x1="20" y1="21" x2="20" y2="16"></line>
-            <line x1="20" y1="12" x2="20" y2="3"></line>
-            <line x1="1" y1="14" x2="7" y2="14"></line>
-            <line x1="9" y1="8" x2="15" y2="8"></line>
-            <line x1="17" y1="16" x2="23" y2="16"></line>
-          </svg>
-          Selected Works
-        </h2>
-        
-        <div className="projects-grid grid grid-cols-1 md:grid-cols-2 gap-8">
-          {projects.map((project, idx) => (
+    <section
+      id="projects"
+      aria-labelledby="projects-heading"
+      className="pt-4 pb-16 scroll-mt-32"
+    >
+      <div className="read-panel px-5 py-4 flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-5">
+        <div>
+          <p className="font-mono text-[11px] text-[var(--muted)] mb-1.5">
+            [Selected Work]
+          </p>
+          <h2
+            id="projects-heading"
+            className="font-sans text-xl sm:text-2xl font-semibold tracking-[-0.025em] leading-tight text-[var(--ink)]"
+          >
+            <span className="text-[#6d28d9] dark:text-zinc-400">a:</span>projects
+          </h2>
+          <p className="mt-1 font-sans text-sm text-[var(--muted)] max-w-[56ch]">
+            Verified open-source builds across Python frameworks, MCP agents, reverse engineering, and LLM CI/CD.
+          </p>
+        </div>
+
+        <Link
+          href="/projects"
+          className="tap-expand inline-flex items-center gap-1.5 self-start sm:self-auto font-mono text-xs text-[var(--muted)] hover:text-[var(--ink)] transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ink)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg)] rounded-sm"
+        >
+          <span>View all ({projects.length})</span>
+          <span aria-hidden="true">→</span>
+        </Link>
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        {featuredProjects.map((project) => {
+          const isGithub = project.link.includes("github.com");
+          return (
             <a
-              key={idx}
+              key={project.title}
               href={project.link}
               target="_blank"
-              rel="noreferrer"
-              className="project-card group relative overflow-hidden bg-[#111] border border-white/10 p-12 hover:border-white/40 transition-all duration-500 rounded-lg shadow-2xl flex flex-col justify-between h-full"
+              rel="noopener noreferrer"
+              onMouseEnter={(e) =>
+                onTileEnter?.(
+                  { label: project.title, color: project.accent },
+                  e
+                )
+              }
+              onMouseLeave={() => onTileLeave?.()}
+              className="group surface-tile flex flex-col justify-between p-6 rounded-2xl hover:bg-[var(--tile-hover)] hover:scale-[0.985] active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ink)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg)]"
             >
-              <div className="absolute inset-0 pointer-events-none opacity-5 group-hover:opacity-10 transition-opacity duration-500 bg-[radial-gradient(circle_at_top_right,rgba(255,255,255,0.6),transparent_45%)]" />
+              <div>
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-mono text-[11px] text-[var(--muted)]">
+                    {project.category}
+                  </span>
+                  <span
+                    className={`font-mono text-[11px] font-medium px-2.5 py-0.5 rounded-full whitespace-nowrap shrink-0 ${getStatusBadgeClass(
+                      project.status
+                    )}`}
+                  >
+                    {project.status}
+                  </span>
+                </div>
 
-              <div className="absolute top-0 right-0 p-6 opacity-0 group-hover:opacity-100 transition-opacity transform translate-x-4 group-hover:translate-x-0 duration-500 ease-out z-20">
-                 <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="text-white transform group-hover:-translate-y-2 transition-transform duration-500 delay-100">
-                   <line x1="7" y1="17" x2="17" y2="7"></line>
-                   <polyline points="7 7 17 7 17 17"></polyline>
-                 </svg>
+                <h3 className="mt-4 font-sans text-lg sm:text-[20px] font-semibold tracking-[-0.02em] leading-snug text-[var(--ink)] group-hover:text-[var(--link)] transition-colors duration-200">
+                  {project.title}
+                </h3>
+
+                <p className="mt-2 font-sans text-sm text-[var(--muted)] leading-relaxed">
+                  {project.description}
+                </p>
+
+                {project.techStack?.length > 0 && (
+                  <p className="mt-5 font-mono text-xs text-[var(--muted)]">
+                    {project.techStack.slice(0, 4).join(" · ")}
+                  </p>
+                )}
               </div>
-              <h3 className="text-3xl font-bold mb-4 tracking-tight group-hover:text-white text-gray-200 transition-colors z-10 relative">
-                {project.title}
-              </h3>
-              <p className="text-lg text-gray-400 font-light mb-8 max-w-sm z-10 relative">
-                {project.description}
-              </p>
-              <div className="flex flex-wrap gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-gray-300 mb-6 z-10 relative">
-                <span className="bg-white/8 px-3 py-1 rounded-full border border-white/10">{project.status}</span>
-                {project.techStack?.slice(0, 3).map((tech) => (
-                  <span key={tech} className="bg-white/5 px-3 py-1 rounded-full border border-white/10">
-                    {tech}
-                  </span>
-                ))}
-              </div>
-              <div className="flex flex-wrap gap-2 text-xs font-semibold uppercase tracking-wider text-gray-500 mt-auto z-10 relative">
-                {project.tags.map(tag => (
-                  <span key={tag} className="bg-white/5 px-3 py-1 rounded">
-                    {tag}
-                  </span>
-                ))}
+
+              <div className="mt-6 flex items-center justify-between font-mono text-xs text-[var(--muted)] group-hover:text-[var(--ink)] transition-colors">
+                <span className="inline-flex items-center gap-1.5">
+                  {isGithub && (
+                    <SiGithub className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                  )}
+                  <span>{isGithub ? "View on GitHub" : "View Project"}</span>
+                </span>
+                <span
+                  className="inline-block transition-transform duration-200 group-hover:translate-x-0.5"
+                  aria-hidden="true"
+                >
+                  →
+                </span>
               </div>
             </a>
-          ))}
-        </div>
+          );
+        })}
       </div>
     </section>
   );

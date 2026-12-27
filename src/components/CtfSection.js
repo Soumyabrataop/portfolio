@@ -1,13 +1,14 @@
 import React from "react";
 import { SiTryhackme, SiNotion, SiGithub } from "react-icons/si";
 
-const writeups = [
+export const ctfWriteups = [
   {
     title: "Publisher Room",
     category: "TryHackMe",
     difficulty: "Medium Room",
     href: "https://app.notion.com/p/TryHackMe-Publisher-Room-2d4c8aaddc7380ff94bbf03a910ae404?source=copy_link",
-    description: "Detailed walk-through covering initial recon, SPIP CMS exploitation, AppArmor restricted shell escape, and root privilege escalation.",
+    description:
+      "Detailed walk-through covering initial recon, SPIP CMS exploitation, AppArmor restricted shell escape, and root privilege escalation.",
     actionText: "Read on Notion",
     icon: SiNotion,
   },
@@ -16,7 +17,8 @@ const writeups = [
     category: "TryHackMe / AoC",
     difficulty: "Hard Challenge",
     href: "https://app.notion.com/p/TryHackMe-Side-Quest-3-Solution-Advent-of-Cyber-2025-2d3c8aaddc738032ac42f4f2f9b29407?source=copy_link",
-    description: "Step-by-step walkthrough and technical solution for the advanced Side Quest 3 challenge in TryHackMe's Advent of Cyber 2025.",
+    description:
+      "Step-by-step walkthrough and technical solution for the advanced Side Quest 3 challenge in TryHackMe's Advent of Cyber 2025.",
     actionText: "Read on Notion",
     icon: SiNotion,
   },
@@ -25,77 +27,79 @@ const writeups = [
     category: "CTF Repository",
     difficulty: "Event Series",
     href: "https://github.com/Soumyabrataop/thm-hh/tree/main",
-    description: "Comprehensive repository of writeups, exploit scripts, and methodology notes for the TryHackMe Hacker Holidays event challenges.",
+    description:
+      "Comprehensive repository of writeups, exploit scripts, and methodology notes for the TryHackMe Hacker Holidays event challenges.",
     actionText: "View on GitHub",
     icon: SiGithub,
   },
 ];
 
-export default function CtfSection() {
+export default function CtfSection({ onTileEnter, onTileLeave }) {
   return (
-    <section id="ctf" className="px-6 sm:px-12 md:px-24 pt-6 pb-24 bg-[#0a0a0a] text-white relative">
-      <div className="mx-auto max-w-4xl w-full relative pt-6 pb-10">
-        {/* Structural Dotted Line Above Header */}
-        <div className="grid-line-h top-0" />
-        <div className="grid-intersection top-0 -left-4 -translate-x-1/2 -translate-y-1/2 hidden sm:block" />
-        <div className="grid-intersection top-0 -right-4 translate-x-1/2 -translate-y-1/2 hidden sm:block" />
-
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 py-4">
-          <div>
-            <div className="flex items-center gap-2 mb-2">
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-geist font-medium bg-red-500/10 text-red-400 border border-red-500/20">
-                <SiTryhackme className="w-3.5 h-3.5" />
-                Red Teaming & Security
-              </span>
-            </div>
-            <h2 className="font-instrument-serif text-3xl md:text-5xl font-normal tracking-tight text-white">
-              CTF Writeups & Security Research
-            </h2>
-            <p className="font-geist mt-2 text-neutral-400 text-sm sm:text-base max-w-xl">
-              Documented solutions, offensive security methodologies, and TryHackMe room walkthroughs.
-            </p>
-          </div>
+    <section
+      id="ctf"
+      aria-labelledby="ctf-heading"
+      className="pt-4 pb-16 scroll-mt-32"
+    >
+      <div className="read-panel px-5 py-4 mb-5">
+        <div className="mb-2.5">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-red-100 px-2.5 py-1 font-mono text-[11px] font-medium text-red-700 dark:bg-red-500/15 dark:text-red-300">
+            <SiTryhackme className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+            <span>Red Teaming &amp; Security</span>
+          </span>
         </div>
-
-        {/* Structural Dotted Line Below Header */}
-        <div className="grid-line-h bottom-0" />
-        <div className="grid-intersection bottom-0 -left-4 -translate-x-1/2 translate-y-1/2 hidden sm:block" />
-        <div className="grid-intersection bottom-0 -right-4 translate-x-1/2 translate-y-1/2 hidden sm:block" />
+        <h2
+          id="ctf-heading"
+          className="font-sans text-xl sm:text-2xl font-semibold tracking-[-0.025em] leading-tight text-[var(--ink)]"
+        >
+          <span className="text-[#6d28d9] dark:text-zinc-400">a:</span>ctf
+        </h2>
+        <p className="mt-1 font-sans text-sm text-[var(--muted)] max-w-[56ch]">
+          Documented solutions, offensive security methodologies, and TryHackMe room walkthroughs.
+        </p>
       </div>
 
-      {/* CTF Cards Grid */}
-      <div className="mx-auto max-w-4xl w-full mt-8 grid gap-4 md:grid-cols-3">
-        {writeups.map((item) => {
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        {ctfWriteups.map((item) => {
           const Icon = item.icon;
           return (
             <a
               key={item.href}
               href={item.href}
               target="_blank"
-              rel="noreferrer"
-              className="group relative flex flex-col justify-between rounded-xl border border-white/10 bg-neutral-900/50 p-5 transition-all duration-300 hover:border-red-500/30 hover:bg-neutral-800/60 hover:-translate-y-1 shadow-lg"
+              rel="noopener noreferrer"
+              onMouseEnter={(e) =>
+                onTileEnter?.({ label: "CTFs", color: "#b91c1c" }, e)
+              }
+              onMouseLeave={() => onTileLeave?.()}
+              className="group surface-tile flex flex-col justify-between p-6 rounded-2xl hover:bg-[var(--tile-hover)] hover:scale-[0.985] active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ink)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg)]"
             >
               <div>
-                <div className="flex items-center justify-between gap-2 text-xs font-geist text-neutral-400 mb-3">
-                  <span className="px-2 py-0.5 rounded bg-white/10 text-white font-medium">
-                    {item.category}
+                <div className="flex items-center justify-between gap-2 mb-4 font-mono text-[11px] text-[var(--muted)]">
+                  <span>{item.category}</span>
+                  <span className="whitespace-nowrap shrink-0">
+                    {item.difficulty}
                   </span>
-                  <span className="text-neutral-400">{item.difficulty}</span>
                 </div>
-                <h3 className="font-geist text-base sm:text-lg font-medium leading-snug text-white group-hover:text-red-400 transition-colors duration-200">
+
+                <h3 className="font-sans text-[15px] sm:text-base font-semibold leading-snug tracking-[-0.015em] text-[var(--ink)] group-hover:text-red-700 dark:group-hover:text-red-300 transition-colors duration-200">
                   {item.title}
                 </h3>
-                <p className="font-geist mt-2.5 text-xs text-neutral-400 line-clamp-3 leading-relaxed">
+
+                <p className="mt-2.5 font-sans text-sm text-[var(--muted)] leading-relaxed">
                   {item.description}
                 </p>
               </div>
 
-              <div className="mt-5 pt-3 border-t border-white/10 flex items-center justify-between text-xs font-geist text-neutral-300 group-hover:text-white">
+              <div className="mt-6 flex items-center justify-between font-mono text-xs text-[var(--muted)] group-hover:text-[var(--ink)] transition-colors">
                 <span className="inline-flex items-center gap-1.5">
-                  <Icon className="w-3.5 h-3.5 text-neutral-400 group-hover:text-white transition-colors" />
-                  {item.actionText}
+                  <Icon className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                  <span>{item.actionText}</span>
                 </span>
-                <span className="inline-block transition-transform duration-300 group-hover:translate-x-1">
+                <span
+                  className="inline-block transition-transform duration-200 group-hover:translate-x-0.5"
+                  aria-hidden="true"
+                >
                   →
                 </span>
               </div>
