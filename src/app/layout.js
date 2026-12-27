@@ -3,7 +3,6 @@ import { GeistMono } from "geist/font/mono";
 import "./globals.css";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
-import BannaEffect from "@/components/BannaEffect";
 import ApparelyPreloader from "@/components/ApparelyPreloader";
 
 const themeInitScript =
@@ -39,7 +38,6 @@ export default function RootLayout({ children }) {
           <Nav />
           <main className="flex-1">{children}</main>
           <Footer />
-          <BannaEffect />
         </div>
       </body>
     </html>

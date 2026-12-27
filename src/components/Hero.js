@@ -1,6 +1,6 @@
 import React from "react";
-import Link from "next/link";
 import HeroVideo from "./HeroVideo";
+import HireButton from "./HireButton";
 
 const SOCIAL_LINKS = [
   {
@@ -51,58 +51,15 @@ export default function Hero() {
         <div className="rise read-panel rounded-3xl p-5 sm:p-7 lg:p-8 grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,380px)] gap-7 lg:gap-8 items-center">
           {/* Left column */}
           <div className="min-w-0">
-            <div className="flex items-center gap-4">
-              <div className="w-16 h-16 sm:w-[72px] sm:h-[72px] rounded-2xl overflow-hidden bg-white shrink-0 ring-1 ring-black/[0.06]">
-                <img
-                  src="/facing.webp"
-                  alt="Soumyabrata Mukherjee"
-                  width="72"
-                  height="72"
-                  fetchPriority="high"
-                  className="w-full h-full object-cover"
-                />
-              </div>
+            <h1
+              id="hero-heading"
+              className="font-sans text-xl sm:text-2xl font-medium tracking-[-0.02em] leading-snug text-[var(--ink)]"
+            >
+              Hi, I&apos;m Soumyabrata Mukherjee, also known as apparely.
+            </h1>
 
-              <div className="min-w-0">
-                <h1
-                  id="hero-heading"
-                  className="font-sans text-xl sm:text-[26px] font-semibold tracking-[-0.03em] leading-[1.15] text-[var(--ink)] sm:whitespace-nowrap"
-                >
-                  Soumyabrata Mukherjee
-                </h1>
-                <div className="mt-1.5 flex flex-wrap items-center gap-x-2.5 gap-y-1">
-                  <p className="font-sans text-xs sm:text-sm text-[var(--muted)] leading-snug">
-                    Top 2% on TryHackMe | AI/ML | Open Source
-                  </p>
-                </div>
-                <div
-                  className="mt-2 flex items-center gap-1.5"
-                  aria-label="Social links"
-                >
-                  {SOCIAL_LINKS.map((social) => (
-                    <a
-                      key={social.href}
-                      href={social.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={social.name}
-                      title={social.name}
-                      className="tap-expand inline-flex items-center gap-0.5 rounded-md font-mono text-[11px] text-[var(--muted)] hover:text-[var(--ink)] transition-colors px-1 py-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ink)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg)]"
-                    >
-                      <span aria-hidden="true">[</span>
-                      <span className="inline-flex items-center px-0.5">
-                        {social.icon}
-                      </span>
-                      <span aria-hidden="true">]</span>
-                    </a>
-                  ))}
-                </div>
-              </div>
-            </div>
-
-            <p className="mt-5 font-sans text-sm sm:text-[15px] leading-[1.65] text-[var(--muted)] max-w-[50ch]">
-              Building in public through Telegram and Discord · Student, Open
-              Source Contributor &amp; Red Teamer.
+            <p className="mt-1 font-sans text-xl sm:text-2xl font-medium tracking-[-0.02em] leading-snug text-[var(--muted)]">
+              I build things that help your business get started.
             </p>
 
             <div className="mt-6 flex flex-wrap items-center gap-2.5">
@@ -112,12 +69,7 @@ export default function Hero() {
               >
                 View Projects
               </a>
-              <Link
-                href="/contact"
-                className="chip inline-flex items-center justify-center px-5 py-2.5 font-sans text-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ink)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg)]"
-              >
-                Contact Me
-              </Link>
+              <HireButton />
             </div>
           </div>
 

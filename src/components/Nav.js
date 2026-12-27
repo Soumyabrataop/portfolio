@@ -6,6 +6,7 @@ import ThemeToggle from "@/components/ThemeToggle";
 
 const navLinks = [
   { href: "/work", label: "Work", type: "link" },
+  { href: "/services", label: "Services", type: "link" },
   {
     href: "/Soumyabrata-Mukherjee-Resume.pdf",
     label: "Resume",
