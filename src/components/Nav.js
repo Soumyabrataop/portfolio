@@ -1,35 +1,75 @@
 "use client";
-import React, { useState } from "react";
+
 import Link from "next/link";
-import { FiMenu, FiX } from "react-icons/fi";
-import { gsap } from "gsap";
-import { useGSAP } from "@gsap/react";
+import { usePathname } from "next/navigation";
+import ThemeToggle from "@/components/ThemeToggle";
+
+const navLinks = [
+  { href: "/work", label: "Work", type: "link" },
+  {
+    href: "/Soumyabrata-Mukherjee-Resume.pdf",
+    label: "Resume",
+    type: "download",
+  },
+  { href: "/about", label: "About", type: "link" },
+  { href: "/projects", label: "Projects", type: "link" },
+  { href: "/contact", label: "Contact", type: "link" },
+];
 
 export default function Nav() {
-  const [isOpen, setIsOpen] = useState(false);
+  const pathname = usePathname() || "";
 
   return (
-    <nav className="fixed top-0 left-0 w-full z-50 mix-blend-difference text-white px-8 py-6 flex justify-between items-center">
-      <Link href="/" className="text-xl font-bold tracking-tighter uppercase">
-        SM
-      </Link>
-      <div className="hidden md:flex gap-8 text-sm uppercase font-medium tracking-wide">
-        <Link href="/about" className="hover:opacity-70 transition">About</Link>
-        <Link href="/projects" className="hover:opacity-70 transition">Projects</Link>
-        <Link href="/contact" className="hover:opacity-70 transition">Contact</Link>
-      </div>
-      <button className="md:hidden text-2xl" onClick={() => setIsOpen(!isOpen)}>
-        {isOpen ? <FiX /> : <FiMenu />}
-      </button>
+    <header className="sticky top-0 z-40 w-full px-3 sm:px-6 pt-3 pb-1 pointer-events-none">
+      <nav
+        aria-label="Primary"
+        className="nav-pill pointer-events-auto max-w-5xl mx-auto h-12 px-3.5 sm:px-5 rounded-full flex items-center justify-between gap-2 sm:gap-4 transition-colors duration-200"
+      >
+        <Link
+          href="/"
+          aria-current={pathname === "/" ? "page" : undefined}
+          className="tap-expand text-[13px] sm:text-sm font-medium tracking-[-0.02em] text-[var(--ink)] whitespace-nowrap hover:opacity-75 transition-opacity rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--link)] focus-visible:ring-offset-2 focus-visible:ring-offset-transparent"
+        >
+          <span className="hidden sm:inline">Soumyabrata Mukherjee</span>
+          <span className="hidden min-[440px]:inline sm:hidden">Soumyabrata</span>
+          <span className="min-[440px]:hidden">SM</span>
+        </Link>
 
-      {/* Mobile Menu */}
-      {isOpen && (
-        <div className="absolute top-16 right-8 bg-black/90 p-6 flex flex-col gap-4 text-white text-lg rounded-lg md:hidden shadow-lg border border-white/10">
-          <Link href="/about" onClick={() => setIsOpen(false)}>About</Link>
-          <Link href="/projects" onClick={() => setIsOpen(false)}>Projects</Link>
-          <Link href="/contact" onClick={() => setIsOpen(false)}>Contact</Link>
+        <div className="flex items-center gap-2 sm:gap-4">
+          {navLinks.map(({ href, label, type }) => {
+            if (type === "download") {
+              return (
+                <a
+                  key={href}
+                  href={href}
+                  download="Soumyabrata-Mukherjee-Resume.pdf"
+                  aria-label="Download Resume (PDF)"
+                  className="tap-expand text-[11px] sm:text-sm whitespace-nowrap text-[var(--muted)] hover:text-[var(--ink)] transition-colors rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--link)] focus-visible:ring-offset-2 focus-visible:ring-offset-transparent"
+                >
+                  {label}
+                </a>
+              );
+            }
+
+            const isActive = pathname === href || pathname.startsWith(`${href}/`);
+            return (
+              <Link
+                key={href}
+                href={href}
+                aria-current={isActive ? "page" : undefined}
+                className={`tap-expand text-[11px] sm:text-sm whitespace-nowrap transition-colors rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--link)] focus-visible:ring-offset-2 focus-visible:ring-offset-transparent ${
+                  isActive
+                    ? "text-[var(--ink)] font-medium underline decoration-[var(--ink)] decoration-1 underline-offset-[5px]"
+                    : "text-[var(--muted)] hover:text-[var(--ink)]"
+                }`}
+              >
+                {label}
+              </Link>
+            );
+          })}
+          <ThemeToggle />
         </div>
-      )}
-    </nav>
+      </nav>
+    </header>
   );
 }
