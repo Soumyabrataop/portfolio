@@ -36,7 +36,7 @@ export default function Nav() {
           <span className="min-[440px]:hidden">SM</span>
         </Link>
 
-        <div className="flex items-center gap-2 sm:gap-4">
+        <div className="flex items-center gap-2.5 sm:gap-4">
           {navLinks.map(({ href, label, type }) => {
             if (type === "download") {
               return (
@@ -45,7 +45,7 @@ export default function Nav() {
                   href={href}
                   download="Soumyabrata-Mukherjee-Resume.pdf"
                   aria-label="Download Resume (PDF)"
-                  className="tap-expand text-[11px] sm:text-sm whitespace-nowrap text-[var(--muted)] hover:text-[var(--ink)] transition-colors rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--link)] focus-visible:ring-offset-2 focus-visible:ring-offset-transparent"
+                  className="tap-expand hidden min-[480px]:inline text-[11px] sm:text-sm whitespace-nowrap text-[var(--muted)] hover:text-[var(--ink)] transition-colors rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--link)] focus-visible:ring-offset-2 focus-visible:ring-offset-transparent"
                 >
                   {label}
                 </a>
